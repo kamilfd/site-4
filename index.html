@@ -3,67 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M&A ARTIST MANAGEMENT LIMITED | Premium Talent & Digital Entertainment</title>
-    <meta name="description" content="Premier artist management, event promotion, and digital entertainment agency in London. Bridging performing arts with mobile technology.">
+    <title>M&A ARTIST MANAGEMENT LIMITED | Premier Talent & Arts Promotion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* DESIGN SYSTEM: PREMIUM STAGE & ENTERTAINMENT */
+        /* CSS Variables - Elegant Artist Management Theme */
         :root {
-            --bg-base: #050505;         /* Deep Stage Black */
-            --bg-panel: #121214;        /* Dark Studio Slate */
-            --stage-magenta: #E11D48;   /* Spotlight Magenta */
-            --stage-purple: #7C3AED;    /* Deep Stage Purple */
-            --text-main: #F8FAFC;       /* Crisp White */
-            --text-muted: #94A3B8;      /* Slate Gray */
-            --border-glow: rgba(225, 29, 72, 0.25);
-            
-            --font-display: 'Playfair Display', 'Georgia', serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'Courier New', monospace;
+            --bg-dark: #0F0F11;
+            --bg-card: #1A1A1D;
+            --bg-light: #242428;
+            --accent-gold: #D4AF37;
+            --accent-gold-hover: #F3E5AB;
+            --text-main: #F8F8F8;
+            --text-muted: #A9A9B3;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --max-width: 1200px;
+            --border-radius: 4px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
+        /* Base Resets */
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: var(--font-body);
+            line-height: 1.8;
             color: var(--text-main);
-            background-color: var(--bg-base);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-dark);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Abstract Stage Lights Background */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: 
-                radial-gradient(circle at 15% 20%, rgba(225, 29, 72, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 40%);
-            z-index: -3;
-            pointer-events: none;
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 600;
         }
 
-        /* --- NAVIGATION --- */
-        nav {
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* Layout Utilities */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            background-color: rgba(15, 15, 17, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
             position: fixed;
-            top: 0; width: 100%;
-            background: rgba(5, 5, 5, 0.85);
-            backdrop-filter: blur(15px);
-            padding: 20px 5%;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            height: 85px;
         }
 
-        .logo {
-            font-family: var(--font-display);
+        .brand-logo {
+            font-family: var(--font-heading);
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-main);
@@ -74,690 +121,691 @@
             text-transform: uppercase;
         }
 
-        /* Star/Spotlight Icon */
-        .logo-icon {
-            width: 30px; height: 30px;
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo-icon::before {
-            content: '★';
-            font-size: 1.5rem;
-            color: var(--stage-magenta);
-            text-shadow: 0 0 15px var(--stage-magenta);
         }
 
-        .nav-links { display: flex; gap: 35px; font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;}
-        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
-        .nav-links a:hover { color: var(--text-main); }
-
-        .btn-nav {
-            background: transparent;
-            color: var(--text-main) !important;
-            padding: 8px 24px;
-            border: 1px solid var(--text-muted);
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-        .btn-nav:hover { background: var(--text-main); color: var(--bg-base) !important; border-color: var(--text-main); }
-
-        /* --- HERO SECTION --- */
-        header {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 140px 5% 60px;
-            max-width: 1400px;
-            margin: 0 auto;
+        .nav-menu a:hover {
+            color: var(--accent-gold);
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 60px;
-            align-items: center;
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
             width: 100%;
         }
 
-        .hero-tag {
-            display: inline-block;
-            font-family: var(--font-body);
-            background: rgba(225, 29, 72, 0.1);
-            color: var(--stage-magenta);
-            padding: 6px 16px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
-
-        header h1 {
-            font-family: var(--font-display);
-            font-size: clamp(3rem, 5.5vw, 5rem);
-            line-height: 1.1;
-            font-weight: 700;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, var(--stage-magenta), var(--stage-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        header p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            max-width: 550px;
-            font-weight: 300;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--stage-magenta), var(--stage-purple));
-            color: var(--text-main);
-            padding: 18px 45px;
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
-        }
-
-        /* Abstract Stage/Phone Graphic */
-        .hero-graphic {
-            position: relative;
-            height: 500px;
+        /* 1. Main Screen (Hero) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 15, 17, 0.7), rgba(15, 15, 17, 0.95)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
             display: flex;
             align-items: center;
-            justify-content: center;
+            text-align: center;
+            padding-top: 85px;
         }
 
-        .stage-panel {
-            width: 340px; height: 400px;
-            background: var(--bg-panel);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 40px rgba(225, 29, 72, 0.05);
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .stage-screen {
-            flex: 1;
-            background: linear-gradient(180deg, #111 0%, #000 100%);
-            border-radius: 12px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255,255,255,0.02);
-        }
-
-        .stage-spotlight {
-            position: absolute;
-            top: -50px;
-            width: 200px; height: 300px;
-            background: radial-gradient(ellipse at top, rgba(225, 29, 72, 0.4) 0%, transparent 70%);
-            clip-path: polygon(50% 0, 100% 100%, 0 100%);
-            animation: sway 6s ease-in-out infinite alternate;
-        }
-
-        @keyframes sway {
-            0% { transform: rotate(-10deg) translateX(-20px); }
-            100% { transform: rotate(10deg) translateX(20px); }
-        }
-
-        /* --- OPERATIONS GRID --- */
-        .section {
-            padding: 100px 5%;
-            max-width: 1400px;
+        .hero-inner {
+            max-width: 900px;
             margin: 0 auto;
         }
 
-        .section-header {
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-family: var(--font-display);
-            font-size: 2.8rem;
-            color: var(--text-main);
+        .hero h1 {
+            font-size: 4.5rem;
             font-weight: 700;
-            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            animation: fadeInDown 1.2s ease-out;
         }
 
-        .services-grid {
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 1.2s ease-out 0.4s both;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-gold);
+            padding: 18px 45px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--accent-gold);
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: fadeInUp 1.2s ease-out 0.8s both;
+            z-index: 1;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-gold:hover {
+            color: var(--bg-dark);
+        }
+
+        .btn-gold:hover::before {
+            left: 0;
+        }
+
+        /* 2. About Us (Exactly 6 sentences) */
+        .about-section {
+            background-color: var(--bg-card);
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .about-content-box {
+            background: var(--bg-dark);
+            padding: 70px;
+            border-radius: var(--border-radius);
+            border-left: 2px solid var(--accent-gold);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-main);
+            text-align: justify;
+            font-weight: 300;
+        }
+
+        /* 3. Services (Exactly 3 sentences each) */
+        .services-section {
+            background-color: var(--bg-dark);
+        }
+
+        .service-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
         }
 
         .service-card {
-            background: var(--bg-panel);
-            border: 1px solid rgba(255,255,255,0.03);
-            padding: 40px;
-            border-radius: 8px;
-            transition: all 0.3s;
+            background: var(--bg-card);
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: var(--transition);
             position: relative;
         }
 
-        .service-card::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, var(--stage-magenta), var(--stage-purple));
-            opacity: 0; transition: opacity 0.3s ease;
-        }
-
         .service-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255,255,255,0.02);
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
         }
-        .service-card:hover::after { opacity: 1; }
 
-        .card-icon {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            color: var(--stage-magenta);
-            margin-bottom: 25px;
-            display: inline-block;
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
         }
 
         .service-card h3 {
-            font-family: var(--font-body);
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--text-main);
-            font-weight: 600;
-            letter-spacing: 1px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
         }
 
         .service-card p {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 1rem;
             font-weight: 300;
         }
 
-        /* --- APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
-        .app-promo {
-            background: linear-gradient(135deg, var(--bg-panel) 0%, #030303 100%);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 24px;
-            padding: 80px 5%;
-            margin: 60px 0;
+        /* 4. Advantages */
+        .features-section {
+            background-color: var(--bg-card);
+        }
+
+        .features-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-            position: relative;
-            overflow: hidden;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
         }
 
-        .app-text { position: relative; z-index: 1; }
-
-        .app-text h2 {
-            font-family: var(--font-display);
-            font-size: 3.2rem;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            text-transform: uppercase;
+        .feature-card {
+            background: transparent;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
         }
 
-        .app-list { list-style: none; margin: 30px 0; }
-        .app-list li {
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .feature-icon {
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
             margin-bottom: 15px;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
+        }
+
+        .feature-card p {
             color: var(--text-muted);
+            font-size: 0.95rem;
             font-weight: 300;
         }
-        .app-list li::before {
-            content: '✦';
-            color: var(--stage-magenta);
-            font-size: 1.2rem;
+
+        /* 5. Process */
+        .process-section {
+            background-color: var(--bg-dark);
         }
 
-        /* Mobile Device Mockup for Fan Hub */
-        .mockup-phone {
-            width: 100%;
-            max-width: 320px;
-            height: 600px;
-            margin: 0 auto;
-            background: #000;
-            border: 8px solid #222;
-            border-radius: 40px;
-            padding: 15px;
-            box-shadow: 0 0 50px rgba(225, 29, 72, 0.15);
-            position: relative;
+        .process-wrapper {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .process-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 45px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: rgba(212, 175, 55, 0.2);
+            z-index: 1;
+        }
+
+        .process-step {
+            width: 30%;
+            text-align: center;
+            position: relative;
             z-index: 2;
         }
 
-        .phone-notch {
-            position: absolute;
-            top: 0; left: 50%; transform: translateX(-50%);
-            width: 100px; height: 25px;
-            background: #222;
-            border-bottom-left-radius: 12px;
-            border-bottom-right-radius: 12px;
-            z-index: 10;
-        }
-
-        .phone-screen {
-            flex: 1;
-            background: var(--bg-base);
-            border-radius: 20px;
-            overflow: hidden;
+        .step-indicator {
+            width: 90px;
+            height: 90px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
             display: flex;
-            flex-direction: column;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .ui-header {
-            padding: 30px 20px 15px;
-            background: var(--bg-panel);
-            text-align: center;
-            font-family: var(--font-body);
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-main);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .ui-content {
-            padding: 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .event-banner {
-            height: 140px;
-            background: linear-gradient(45deg, #111, #310815);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.5rem;
-            color: var(--text-main);
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
-            border: 1px solid rgba(225, 29, 72, 0.2);
-        }
-        .event-banner span { font-size: 0.7rem; color: var(--stage-magenta); font-family: var(--font-body); font-style: normal; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
-
-        .ui-module {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.02);
-            padding: 15px;
-            border-radius: 8px;
-        }
-        
-        .ui-module-title { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
-        .ui-module-val { font-size: 1.05rem; color: var(--text-main); }
-
-        .ui-btn {
-            margin-top: auto;
-            background: var(--text-main);
-            color: var(--bg-base);
-            text-align: center;
-            padding: 15px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 4px;
+            margin: 0 auto 25px auto;
+            color: var(--accent-gold);
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            box-shadow: 0 0 20px rgba(15, 15, 17, 1);
         }
 
-        /* --- VERIFICATION REGISTRY (EXACT D&B MATCH) --- */
-        .registry-grid {
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .process-step p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* 6 & 7. Contact Section */
+        .contact-section {
+            background-color: var(--bg-card);
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .contact-layout {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 60px;
+            background: var(--bg-dark);
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
         }
 
-        .data-panel {
-            background: var(--bg-panel);
-            border: 1px solid rgba(255,255,255,0.05);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
-            position: relative;
+        .form-block {
+            padding: 60px;
         }
 
-        .data-row {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        .form-group {
+            margin-bottom: 30px;
         }
-        .data-row:last-child { border: none; margin: 0; padding: 0; }
 
-        .data-label {
-            font-size: 0.75rem;
-            color: var(--stage-magenta);
-            margin-bottom: 5px;
+        .form-group label {
             display: block;
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+            color: var(--accent-gold);
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
+            letter-spacing: 1.5px;
         }
 
-        .data-value {
-            font-size: 1.05rem;
-            color: var(--text-main);
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        input, textarea {
+        .form-group input,
+        .form-group textarea {
             width: 100%;
             padding: 16px;
-            background: rgba(0,0,0,0.2);
+            background: transparent;
             border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0;
             color: var(--text-main);
             font-family: var(--font-body);
             font-size: 1rem;
-            transition: all 0.3s;
-            border-radius: 4px;
+            transition: var(--transition);
         }
 
-        input:focus, textarea:focus {
+        .form-group input:focus,
+        .form-group textarea:focus {
             outline: none;
-            border-color: var(--stage-magenta);
-            box-shadow: 0 0 10px rgba(225, 29, 72, 0.2);
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.02);
         }
 
-        /* --- FOOTER --- */
-        footer {
-            background: #000;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            padding: 80px 5% 40px;
-            margin-top: 80px;
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
         }
 
-        .footer-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 50px;
-            margin-bottom: 60px;
-        }
-
-        .footer-col h4 {
-            color: var(--text-main);
+        .submit-btn {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 18px 40px;
             font-family: var(--font-body);
-            margin-bottom: 20px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .footer-col ul { list-style: none; }
-        .footer-col li { margin-bottom: 12px; }
-        .footer-col a {
-            color: var(--text-muted);
-            text-decoration: none;
             font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: 300;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
         }
-        .footer-col a:hover { color: var(--text-main); }
 
-        .copyright {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            color: #555;
+        .submit-btn:hover {
+            background: var(--accent-gold-hover);
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(26, 26, 29, 1), rgba(15, 15, 17, 1));
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .info-block h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item svg {
+            color: var(--accent-gold);
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .contact-text h4 {
+            font-family: var(--font-body);
+            color: var(--text-muted);
             font-size: 0.85rem;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
         }
 
-        @media (max-width: 992px) {
-            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .hero-graphic { display: none; }
+        .contact-text p, .contact-text a {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A0A0B;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .info-block { border-left: none; border-top: 1px solid rgba(255,255,255,0.02); }
+            .process-wrapper::before { display: none; }
+            .process-wrapper { flex-direction: column; gap: 50px; align-items: center; }
+            .process-step { width: 100%; max-width: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-padding { padding: 80px 0; }
+            .section-header h2 { font-size: 2.4rem; }
+            .about-content-box { padding: 40px 25px; }
+            .form-block, .info-block { padding: 40px 25px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <div class="logo">
-            <div class="logo-icon"></div>
-            M&A ARTIST MGMT
-        </div>
-        <div class="nav-links">
-            <a href="#services">Talent & Events</a>
-            <a href="#app">Digital Apps</a>
-            <a href="#registry">Corporate</a>
-            <a href="#contact" class="btn-nav">VIP Access</a>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <header>
-        <div class="hero-grid">
-            <div>
-                <div class="hero-tag">Artist Management & Digital Experiences</div>
-                <h1>Elevating Talent. <br><span class="text-gradient">Digitizing the Stage.</span></h1>
-                <p>M&A ARTIST MANAGEMENT LIMITED represents premier independent artists and theatrical performers, seamlessly blending live spectator events with cutting-edge mobile applications.</p>
-                <a href="#app" class="btn-primary">Discover the App</a>
-            </div>
-            
-            <!-- Abstract Stage Graphic -->
-            <div class="hero-graphic">
-                <div class="stage-panel">
-                    <div class="stage-screen">
-                        <div class="stage-spotlight"></div>
-                        <div style="position: absolute; bottom: 20px; font-family: var(--font-display); font-size: 1.2rem; color: #fff; text-transform: uppercase; letter-spacing: 4px; text-shadow: 0 0 10px rgba(0,0,0,0.8);">Live Session</div>
-                    </div>
-                </div>
-            </div>
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="brand-logo">
+                M&A <span>Artist</span> Mgmt
+            </a>
+            <nav class="nav-menu">
+                <a href="#about">Our Agency</a>
+                <a href="#services">Representation</a>
+                <a href="#advantages">The Difference</a>
+                <a href="#process">Development</a>
+                <a href="#contact">Contact</a>
+            </nav>
         </div>
     </header>
 
-    <!-- CORPORATE SERVICES (D&B ALIGNED) -->
-    <section id="services" class="section">
-        <div class="section-header">
-            <h2>Agency Divisions</h2>
+    <!-- 1. Главный Экран (Main Screen) -->
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <h1>Elevating Creative Visionaries to the Global Stage</h1>
+            <p>M&A ARTIST MANAGEMENT LIMITED is your premier London-based partner for nurturing independent artists, writers, and extraordinary performers in the competitive entertainment industry.</p>
+            <a href="#contact" class="btn-gold">Discover Representation</a>
         </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="card-icon">✦</div>
-                <h3>Artist Management</h3>
-                <p>Representing elite Independent Artists, Writers, and Performers. We provide comprehensive career management, booking, and brand development services.</p>
+    </section>
+
+    <!-- 2. Про нас (About Us - Exactly 6 sentences) -->
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Agency Legacy</h2>
+                <p>Architecting sustainable careers for the world's most dynamic performing artists.</p>
             </div>
-            <div class="service-card">
-                <div class="card-icon">✦</div>
-                <h3>Event Promotion</h3>
-                <p>Operating as Promoters of Performing Arts, Sports, and Similar Events. We orchestrate large-scale theatrical productions and live entertainment spectacles.</p>
-            </div>
-            <div class="service-card">
-                <div class="card-icon">✦</div>
-                <h3>Digital Entertainment</h3>
-                <p>Expanding the Arts, Entertainment, and Recreation sector into the digital realm by developing dedicated mobile applications for fans and performers.</p>
+            <div class="about-content-box">
+                Situated in the vibrant cultural hub of London, M&A ARTIST MANAGEMENT LIMITED is a distinguished agency dedicated to the performing arts sector. Under the experienced leadership of our Key Principal, Marlon Wallen, we passionately champion the careers of independent artists, writers, and extraordinary performers. Our core mission is to bridge the gap between raw creative talent and world-class entertainment opportunities across the globe. We function not just as promoters, but as steadfast advocates who carefully navigate the complexities of the modern arts and recreation industries. By fostering authentic relationships with event organizers and industry leaders, we secure platforms that truly celebrate our clients' unique artistic voices. Ultimately, our dedicated team is committed to cultivating enduring legacies for the visionary individuals we proudly represent.
             </div>
         </div>
     </section>
 
-    <!-- B2C APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) -->
-    <section id="app" class="section" style="padding-top: 0;">
-        <div class="app-promo">
-            <div class="app-text">
-                <div class="hero-tag" style="background: transparent; border: 1px solid var(--stage-magenta);">Google Play Developer Entity</div>
-                <h2>M&A Backstage Pass</h2>
-                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 15px; font-weight: 500;">
-                    To connect our theatrical producers and artists directly with their audience, <strong>M&A ARTIST MANAGEMENT LIMITED publishes the official Backstage app.</strong>
-                </p>
-                <p style="color: var(--text-muted); line-height: 1.7; font-weight: 300;">
-                    Our digital platform is the ultimate hub for fans. Through the Google Play ecosystem, users can purchase tickets to promoted performing arts events, stream exclusive independent artist content, and unlock digital merchandise.
-                </p>
-                
-                <ul class="app-list">
-                    <li>Digital Ticketing: Secure entry to live spectator events and theatrical shows.</li>
-                    <li>Exclusive Streaming: Access backstage streams and live artist Q&A sessions.</li>
-                    <li>Artist Schedules: Real-time tour updates for our independent performers.</li>
-                    <li>Fan Community: Interactive hubs bridging the gap between talent and fans.</li>
-                </ul>
+    <!-- 3. Сервисы (Services - Exactly 3 blocks, 3 sentences each) -->
+    <section class="section-padding services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Elite Talent Solutions</h2>
+                <p>Comprehensive management and promotion services tailored for the modern creative professional.</p>
             </div>
             
-            <!-- CSS Phone Mockup -->
-            <div class="mockup-phone">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                    <div class="ui-header">M&A_BACKSTAGE</div>
-                    <div class="ui-content">
-                        
-                        <div class="event-banner">
-                            <span>UPCOMING SHOW</span>
-                            The London Sessions
-                        </div>
+            <div class="service-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                    </div>
+                    <h3>Talent Representation & Promotion</h3>
+                    <p>We provide comprehensive representation for independent performers, ensuring their unique talents are showcased to the right audiences. Our dedicated agents aggressively pitch our artists for high-profile theatrical productions, sporting events, and elite public performances. By meticulously managing every aspect of their public profile, we allow creators to focus entirely on their craft.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>Event & Performance Booking</h3>
+                    <p>Navigating the complex landscape of the performing arts requires a strategic approach to securing premium performance venues. We leverage our extensive network of global promoters to negotiate highly lucrative contracts and prominent event placements. From intimate theatrical showcases to massive stadium events, we coordinate all logistical details with absolute precision.</p>
+                </div>
 
-                        <div class="ui-module">
-                            <div class="ui-module-title">FEATURED ARTIST</div>
-                            <div class="ui-module-val">Marlon Wallen & Co.</div>
-                        </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h3>Creative Career Development</h3>
+                    <p>Our management team works intimately with artists to build sustainable, long-term roadmaps for their creative professional journeys. We offer expert guidance on brand development, public relations, and strategic collaborations within the broader entertainment sector. This holistic development approach ensures that our clients remain relevant, inspired, and financially successful throughout their careers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                        <div class="ui-module">
-                            <div class="ui-module-title">DIGITAL TICKET</div>
-                            <div class="ui-module-val" style="color: var(--stage-magenta); font-size: 0.95rem;">VIP Backstage Pass • Verified</div>
-                        </div>
+    <!-- 4. Преимущества работы с нами (Why Choose Us) -->
+    <section class="section-padding features-section" id="advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2>The M&A Distinction</h2>
+                <p>Why leading independent artists and performers trust us with their professional livelihoods.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Advantage 1 -->
+                <div class="feature-card">
+                    <svg class="feature-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <h3>Industry-Leading Network</h3>
+                    <p>Benefit from our deep-rooted connections with top-tier performing arts companies, international event promoters, and influential media figures.</p>
+                </div>
+                
+                <!-- Advantage 2 -->
+                <div class="feature-card">
+                    <svg class="feature-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <h3>Personalized Management</h3>
+                    <p>We reject the one-size-fits-all approach, offering highly tailored management strategies that respect and elevate your individual artistic identity.</p>
+                </div>
 
-                        <div class="ui-btn">ENTER BACKSTAGE</div>
+                <!-- Advantage 3 -->
+                <div class="feature-card">
+                    <svg class="feature-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <h3>London-Based Excellence</h3>
+                    <p>Operating from the heart of the UK's entertainment capital, we utilize our prime geographic location to keep our finger on the pulse of global arts trends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Какая процедура работы (Our Process) -->
+    <section class="section-padding process-section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Management Trajectory</h2>
+                <p>A refined methodology for transforming raw potential into recognized global success.</p>
+            </div>
+            
+            <div class="process-wrapper">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="step-indicator">1</div>
+                    <h3>Talent Discovery & Consultation</h3>
+                    <p>We begin with an in-depth creative audit to thoroughly understand your artistic goals, current trajectory, and unique market potential.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="step-indicator">2</div>
+                    <h3>Strategic Roadmapping</h3>
+                    <p>Our experts craft a bespoke promotional strategy, identifying the ideal venues, platforms, and industry partnerships to elevate your brand.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="step-indicator">3</div>
+                    <h3>Execution & Amplification</h3>
+                    <p>We launch targeted campaigns, secure premium bookings, and provide continuous career management to ensure lasting industry impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 & 7. Контактная форма и Контакты (Contact Section) -->
+    <section class="section-padding contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Take the Spotlight</h2>
+                <p>Ready to elevate your career in the performing arts? Connect with our talent agents today.</p>
+            </div>
+            
+            <div class="contact-layout">
+                <!-- Contact Form (Block 6) -->
+                <div class="form-block">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Artist / Entity Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name or stage name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Primary Contact (Email)</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Creative Portfolio & Inquiry</label>
+                            <textarea id="message" name="message" placeholder="Provide details about your act, links to your portfolio, or representation inquiries..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Request</button>
+                    </form>
+                </div>
+
+                <!-- Contacts Info (Block 7) -->
+                <div class="info-block">
+                    <h3>Agency Coordinates</h3>
+                    
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div class="contact-text">
+                            <h4>Physical Address</h4>
+                            <p>Flat 6 Van Gogh Court, Amsterdam Road<br>LONDON, E14 3UY<br>United Kingdom</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <div class="contact-text">
+                            <h4>Direct Email</h4>
+                            <a href="mailto:info@maartistmanagement.info">info@maartistmanagement.info</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <div class="contact-text">
+                            <h4>Executive Management</h4>
+                            <p>M&A ARTIST MANAGEMENT LIMITED<br>Key Principal: Marlon Wallen</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- VERIFICATION REGISTRY (EXACT D&B MATCH) -->
-    <section id="registry" class="section">
-        <div class="section-header">
-            <h2>Corporate Database Registry</h2>
-        </div>
-        <div class="registry-grid">
-            
-            <!-- D&B Verified Data -->
-            <div class="data-panel">
-                <div class="data-row">
-                    <span class="data-label">Legal Entity Name</span>
-                    <span class="data-value">M&A ARTIST MANAGEMENT LIMITED</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Key Principal</span>
-                    <span class="data-value">Marlon Wallen</span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Industry Classification Profile</span>
-                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.6; font-weight: 300;">
-                        • Promoters of Performing Arts, Sports, and Similar Events<br>
-                        • Independent Artists, Writers, and Performers<br>
-                        • Performing Arts, Spectator Sports, and Related Industries<br>
-                        • Arts, Entertainment, and Recreation<br>
-                        • Theatrical producers and services, nec
-                    </span>
-                </div>
-                <div class="data-row">
-                    <span class="data-label">Registered Headquarters</span>
-                    <span class="data-value" style="font-size: 0.95rem; font-weight: 300;">
-                        Flat 6 Van Gogh Court, Amsterdam Road<br>
-                        LONDON, E14 3UY<br>
-                        United Kingdom
-                    </span>
-                </div>
-                <div class="data-row" style="border: none;">
-                    <span class="data-label">Official Support Endpoint</span>
-                    <span class="data-value" style="color: var(--text-main);">info@maartistmanagement.info</span>
-                </div>
-            </div>
-
-            <!-- Inquiries Form -->
-            <div id="contact">
-                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px;">Booking & Support Inquiries</h3>
-                <p style="color: var(--text-muted); margin-bottom: 30px; font-weight: 300;">Contact our management team to inquire about artist booking, event promotion, or to request technical support for the M&A Backstage app.</p>
-                
-                <form onsubmit="event.preventDefault();">
-                    <input type="text" placeholder="Name / Organization" required>
-                    <input type="email" placeholder="Contact Email Address" required>
-                    <textarea placeholder="Describe your booking inquiry or app support issue..." rows="5" required></textarea>
-                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Submit Request</button>
-                </form>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- Footer -->
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo" style="margin-bottom: 20px; font-size: 1.1rem;">
-                    M&A ARTIST MGMT
-                </div>
-                <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 300;">Representing world-class independent artists and integrating theatrical productions with cutting-edge mobile technology in the UK.</p>
-            </div>
-            
-            <div class="footer-col">
-                <h4>Digital Platforms</h4>
-                <ul>
-                    <li><a href="#">Google Play Publisher Status</a></li>
-                    <li><a href="#">Report App Sync Error</a></li>
-                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account Deletion</a></li>
-                    <li><a href="#">Fan Club Support</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-col">
-                <h4>Legal & Compliance</h4>
-                <ul>
-                    <li><a href="#">Digital Ticketing Terms</a></li>
-                    <li><a href="#">Artist IP & Copyright</a></li>
-                    <li><a href="#">Privacy Policy (GDPR)</a></li>
-                    <li><a href="#">Event Refund Policy</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2026 M&A ARTIST MANAGEMENT LIMITED. Registered in the UK. All rights reserved.
+        <div class="container">
+            <p>&copy; 2026 M&A ARTIST MANAGEMENT LIMITED. All rights reserved. Elevating the Performing Arts.</p>
         </div>
     </footer>
 
+    <!-- Smooth Scroll JS -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 85,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
